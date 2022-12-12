@@ -71,34 +71,6 @@ contract MarginAccountFactoryTest is Test {
         });
     }
 
-    function testOwnerCanAddFactory() public {
-        marginAccountFactoryStorage.addVerifiedFactory(
-            address(marginAccountFactory)
-        );
-        assertTrue(
-            marginAccountFactoryStorage.verifiedFactories(
-                address(marginAccountFactory)
-            )
-        );
-    }
-
-    function testNonOwnerCannotAddFactory() public {
-        vm.expectRevert("Ownable: caller is not the owner");
-        vm.prank(address(0));
-        marginAccountFactoryStorage.addVerifiedFactory(
-            address(marginAccountFactory)
-        );
-    }
-
-    function testNonVerifiedFactoryCannotCreate() public {
-        vm.expectRevert(
-            abi.encodeWithSelector(
-                MarginAccountFactoryStorage.FactoryOnly.selector
-            )
-        );
-        marginAccountFactory.newAccount();
-    }
-
     function testAccountCreation() public {
         marginAccountFactoryStorage.addVerifiedFactory(
             address(marginAccountFactory)
