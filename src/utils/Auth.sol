@@ -16,7 +16,7 @@ abstract contract Auth {
     mapping(address delegate => bool) public delegates;
 
     /// @dev reserved storage space for future contract upgrades
-    uint256[20] private __gap;
+    uint256[19] private __gap;
 
     /*//////////////////////////////////////////////////////////////
                                  ERRORS
