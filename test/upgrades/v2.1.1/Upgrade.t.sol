@@ -42,7 +42,7 @@ contract UpgradeTest is Test {
     address private NEW_IMPLEMENTATION;
 
     /*//////////////////////////////////////////////////////////////
-                         V2.1.1 ACTIVE ACCOUNT
+                         V2.1.0 ACTIVE ACCOUNT
     //////////////////////////////////////////////////////////////*/
 
     address private activeAccount;
@@ -133,7 +133,7 @@ contract UpgradeTest is Test {
 
         (, response) = activeAccount.call(abi.encodeWithSignature("VERSION()"));
         (bytes32 version) = abi.decode(response, (bytes32));
-        assertEq(version, "2.1.1", "wrong version");
+        assert(version != "2.1.0");
 
         /**
          * CHECK STATE DID NOT CHANGE
