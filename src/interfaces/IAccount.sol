@@ -4,7 +4,7 @@ pragma solidity 0.8.18;
 import {IPerpsV2MarketConsolidated} from
     "src/interfaces/synthetix/IPerpsV2MarketConsolidated.sol";
 
-/// @title Kwenta Smart Margin Account v2.1.3 Implementation Interface
+/// @title Kwenta Smart Margin Account v2.1.4 Implementation Interface
 /// @author JaredBorders (jaredborders@pm.me), JChiaramonte7 (jeremy@bytecode.llc)
 interface IAccount {
     /*///////////////////////////////////////////////////////////////
@@ -210,6 +210,16 @@ interface IAccount {
         external
         view
         returns (ConditionalOrder memory);
+
+    /// @notice get the expected order flow fee for a given market and size delta
+    /// @param _market: address of market
+    /// @param _sizeDelta: size delta of order
+    /// @return orderFlowFee order flow fee expected for the given market and size delta
+    function getExpectedOrderFlowFee(
+        address _market,
+        int256 _sizeDelta,
+        uint256 _desiredFillPrice
+    ) external view returns (uint256 orderFlowFee);
 
     /*//////////////////////////////////////////////////////////////
                                 MUTATIVE
